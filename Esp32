@@ -1,0 +1,57 @@
+#include <NimBLEDevice.h>
+#include <BleKeyboard.h>
+
+BleKeyboard bleKeyboard("ESP32C3_6KEY");
+
+// Buton pinleri
+#define BTN1 6
+#define BTN2 7
+#define BTN3 9
+#define BTN4 10
+#define BTN5 20
+#define BTN6 21
+
+// Dahili LED
+#define LED_INTERNAL 8
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Starting BLE Keyboard with wakwak-koba NimBLE library...");
+
+  pinMode(BTN1, INPUT_PULLUP);
+  pinMode(BTN2, INPUT_PULLUP);
+  pinMode(BTN3, INPUT_PULLUP);
+  pinMode(BTN4, INPUT_PULLUP);
+  pinMode(BTN5, INPUT_PULLUP);
+  pinMode(BTN6, INPUT_PULLUP);
+
+  pinMode(LED_INTERNAL, OUTPUT);
+  digitalWrite(LED_INTERNAL, LOW);
+
+  bleKeyboard.begin();
+}
+
+void loop() {
+
+  // 🔵 Bağlantı yoksa LED yanıp söner
+  if (!bleKeyboard.isConnected()) {
+    digitalWrite(LED_INTERNAL, HIGH);
+    delay(200);
+    digitalWrite(LED_INTERNAL, LOW);
+    delay(200);
+    return;
+  }
+
+  // 🔵 Bağlantı varsa LED sabit yanar
+  digitalWrite(LED_INTERNAL, HIGH);
+
+  // --- Tuş kontrolü ---
+  if (!digitalRead(BTN1)) { bleKeyboard.print("a"); delay(200); }
+  if (!digitalRead(BTN2)) { bleKeyboard.print("b"); delay(200); }
+  if (!digitalRead(BTN3)) { bleKeyboard.print("c"); delay(200); }
+  if (!digitalRead(BTN4)) { bleKeyboard.print("d"); delay(200); }
+  if (!digitalRead(BTN5)) { bleKeyboard.print("e"); delay(200); }
+  if (!digitalRead(BTN6)) { bleKeyboard.print("f"); delay(200); }
+
+  delay(10);
+}
